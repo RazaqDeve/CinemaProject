@@ -1,3 +1,4 @@
+using BookingService.Entities.Enum;
 
 
 namespace BookingService.Entities.Entity

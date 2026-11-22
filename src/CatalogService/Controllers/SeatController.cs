@@ -24,6 +24,7 @@ namespace CatalogService.Controllers
             try
             {
                 var result = await _seatService.GetAllAsync(token);
+                if (result == null) return NotFound();
                 return Ok(result);
             }
             catch (Exception ex)
