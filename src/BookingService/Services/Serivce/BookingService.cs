@@ -290,8 +290,7 @@ namespace BookingService.Services.Serivce
                     {
                         SeatId = s.SeatId,
                         Price = s.Price
-                    })
-                    .ToList()
+                    }).ToList()
             };
         }
     }
