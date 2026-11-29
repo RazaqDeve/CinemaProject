@@ -18,6 +18,7 @@ builder.Services.AddHttpClient<ICatalogClient, CatalogClient>(client =>
     client.BaseAddress = new Uri(catalogBaseUrl);
 });
 
+builder.Services.AddScoped<IBookingService, BokingService>();
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -36,6 +37,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+app.UseAuthentication();
 
 app.MapControllers();
 

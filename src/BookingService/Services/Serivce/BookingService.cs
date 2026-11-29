@@ -9,14 +9,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BookingService.Services.Serivce
 {
-    public class BookingService : IBookingService
+    public class BokingService : IBookingService
     {
         private readonly BookingDbContext _context;
         private readonly ICatalogClient _catalogClient;
-        private readonly ILogger<BookingService> _logger;
+        private readonly ILogger<BokingService> _logger;
         private static readonly TimeSpan SeatLockDuration = TimeSpan.FromMinutes(10);
 
-        public BookingService(BookingDbContext context, ICatalogClient catalogClient, ILogger<BookingService> logger)
+        public BokingService(BookingDbContext context, ICatalogClient catalogClient, ILogger<BokingService> logger)
         {
             _context = context;
             _catalogClient = catalogClient;

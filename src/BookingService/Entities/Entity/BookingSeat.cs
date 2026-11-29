@@ -12,6 +12,8 @@ namespace BookingService.Entities.Entity
 
         public decimal Price { get; set; }
 
+        // Navigation Property
         public Booking Booking { get; set; } = null!;
     }
 }
+
