@@ -31,6 +31,9 @@ namespace BookingService.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<Guid?>("PaymentId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("ShowtimeId")
                         .HasColumnType("uniqueidentifier");
 
@@ -45,6 +48,10 @@ namespace BookingService.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("PaymentId")
+                        .IsUnique()
+                        .HasFilter("[PaymentId] IS NOT NULL");
 
                     b.HasIndex("ShowtimeId");
 

@@ -1,5 +1,6 @@
 using BookingService.DTOs.Booking;
 using BookingService.DTOs.ShowtimeSeat;
+using PaymentService.Dtos;
 
 
 namespace BookingService.Services.Interfaces
@@ -20,5 +21,7 @@ namespace BookingService.Services.Interfaces
 
         // لغو رزرو
         Task<bool> CancelAsync(Guid bookingId, Guid userId, CancellationToken cancellationToken = default);
+
+        Task ConfirmPaymentAsync(Guid bookingId, ConfirmBookingPaymentDto dto, CancellationToken cancellationToken = default);
     }
 }

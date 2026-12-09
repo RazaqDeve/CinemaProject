@@ -48,6 +48,10 @@ namespace BookingService.Context
                 entity.HasIndex(b => b.UserId);
 
                 entity.HasIndex(b => b.ShowtimeId);
+
+                entity.HasIndex(b => b.PaymentId)
+                .IsUnique()
+                .HasFilter("[PaymentId] IS NOT NULL");
             });
 
             modelBuilder.Entity<BookingSeat>(entity =>

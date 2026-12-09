@@ -25,9 +25,7 @@ public class BookingController : ControllerBase
 
     // Create Booking
     [HttpPost]
-    public async Task<IActionResult> CreateAsync(
-        [FromBody] CreateBookingDto dto,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> CreateAsync([FromBody] CreateBookingDto dto, CancellationToken cancellationToken)
     {
         if (!TryGetCurrentUserId(out var userId))
             return Forbid();
@@ -37,15 +35,9 @@ public class BookingController : ControllerBase
 
         try
         {
-            var result = await _bookingService.CreateAsync(
-                userId,
-                dto,
-                cancellationToken);
+            var result = await _bookingService.CreateAsync(userId, dto, cancellationToken);
 
-            return CreatedAtAction(
-                nameof(GetByIdAsync),
-                new { id = result.Id },
-                result);
+            return CreatedAtAction(nameof(GetByIdAsync), new { id = result.Id }, result);
         }
         catch (ArgumentException ex)
         {
@@ -75,9 +67,7 @@ public class BookingController : ControllerBase
 
     // Get Booking By Id
     [HttpGet("{id:guid}")]
-    public async Task<IActionResult> GetByIdAsync(
-        Guid id,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         if (!TryGetCurrentUserId(out var userId))
             return Forbid();
@@ -87,9 +77,7 @@ public class BookingController : ControllerBase
 
         try
         {
-            var booking = await _bookingService.GetByIdAsync(
-                id,
-                cancellationToken);
+            var booking = await _bookingService.GetByIdAsync(id, cancellationToken);
 
             if (booking == null || booking.UserId != userId)
                 return NotFound();
@@ -99,15 +87,13 @@ public class BookingController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error getting booking {BookingId}", id);
-
             return StatusCode(500);
         }
     }
 
     // Get Current User Bookings
     [HttpGet("my-bookings")]
-    public async Task<IActionResult> GetMyBookingsAsync(
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> GetMyBookingsAsync(CancellationToken cancellationToken)
     {
         if (!TryGetCurrentUserId(out var userId))
             return Forbid();
@@ -128,14 +114,12 @@ public class BookingController : ControllerBase
         }
     }
 
+    [AllowAnonymous]
     // Get Seats By Showtime
     [HttpGet("showtime/{showtimeId:guid}/seats")]
-    public async Task<IActionResult> GetSeatsByShowtimeAsync(
-        Guid showtimeId,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> GetSeatsByShowtimeAsync(Guid showtimeId, CancellationToken cancellationToken)
     {
-        if (showtimeId == Guid.Empty)
-            return BadRequest();
+        if (showtimeId == Guid.Empty)  return BadRequest();
 
         try
         {
@@ -147,50 +131,36 @@ public class BookingController : ControllerBase
         }
         catch (Exception ex)
         {
-            _logger.LogError(
-                ex,
-                "Error getting seats for showtime {ShowtimeId}",
-                showtimeId);
-
+            _logger.LogError(ex, "Error getting seats for showtime {ShowtimeId}", showtimeId);
             return StatusCode(500);
         }
     }
 
     // Cancel Booking
     [HttpDelete("{id:guid}")]
-    public async Task<IActionResult> CancelAsync(
-        Guid id,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> CancelAsync(Guid id, CancellationToken cancellationToken)
     {
         if (!TryGetCurrentUserId(out var userId))
             return Forbid();
 
-        if (id == Guid.Empty)
-            return BadRequest();
+        if (id == Guid.Empty) return BadRequest();
 
         try
         {
             // First, check booking existence and ownership
-            var booking = await _bookingService.GetByIdAsync(
-                id,
-                cancellationToken);
+            var booking = await _bookingService.GetByIdAsync(id, cancellationToken);
 
             if (booking == null || booking.UserId != userId)
                 return NotFound();
 
             if (booking.Status != BookingStatus.Pending)
             {
-                return Conflict(
-                    "Only pending bookings can be cancelled.");
+                return Conflict("Only pending bookings can be cancelled.");
             }
 
-            var result = await _bookingService.CancelAsync(
-                id,
-                userId,
-                cancellationToken);
+            var result = await _bookingService.CancelAsync(id, userId, cancellationToken);
 
-            if (!result)
-                return Conflict("Booking could not be cancelled.");
+            if (!result) return Conflict("Booking could not be cancelled.");
 
             return NoContent();
         }

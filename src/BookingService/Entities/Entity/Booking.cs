@@ -17,5 +17,7 @@ namespace BookingService.Entities.Entity
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public ICollection<BookingSeat> BookingSeats { get; set; } = new List<BookingSeat>();
+
+        public Guid? PaymentId { get; set; }
     }
 }
