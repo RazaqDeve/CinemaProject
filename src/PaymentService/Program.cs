@@ -4,6 +4,8 @@ using PaymentService.Services;
 using PaymentService.Services.BookingClient;
 using PaymentService.Services.Identity;
 
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<PaymentDbContext>(Options =>
@@ -75,6 +77,8 @@ builder.Services.AddHttpClient<IBookingClient, BookingClient>(
         client.Timeout = TimeSpan.FromSeconds(20);
     }
 );
+
+builder.Services.AddScoped<IPaymentService, global::PaymentService.Services.PaymentService>();
 
 var app = builder.Build();
 
